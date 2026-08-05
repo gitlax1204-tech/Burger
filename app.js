@@ -382,6 +382,60 @@ function initThemeToggle() {
 }
 
 
+// --- Mobile Nav Drawer Control ---
+function initMobileNav() {
+  const openBtn = document.getElementById('menu-hamburger-btn');
+  const closeBtn = document.getElementById('close-nav-btn');
+  const overlay = document.getElementById('mobile-nav-overlay');
+  const drawer = document.getElementById('mobile-nav-drawer');
+  
+  if (!openBtn || !closeBtn || !overlay || !drawer) return;
+  
+  function toggleNav() {
+    playPop();
+    overlay.classList.toggle('open');
+    drawer.classList.toggle('open');
+  }
+  
+  openBtn.addEventListener('click', toggleNav);
+  closeBtn.addEventListener('click', toggleNav);
+  overlay.addEventListener('click', toggleNav);
+  
+  // Bind links inside the mobile nav drawer to scroll and close the drawer
+  const links = drawer.querySelectorAll('.mobile-nav-link');
+  links.forEach(link => {
+    link.addEventListener('click', (e) => {
+      e.preventDefault();
+      const targetId = link.getAttribute('data-target');
+      const targetEl = document.getElementById(targetId);
+      
+      toggleNav(); // close drawer
+      
+      if (targetEl) {
+        setTimeout(() => {
+          targetEl.scrollIntoView({ behavior: 'smooth' });
+        }, 300); // Wait for drawer transition to finish
+      }
+    });
+  });
+}
+
+// --- Mobile Tap-to-Reveal Card Details ---
+function initMobileCardDetails() {
+  const cards = document.querySelectorAll('.menu-card');
+  cards.forEach(card => {
+    const media = card.querySelector('.menu-card-media');
+    if (!media) return;
+    media.addEventListener('click', (e) => {
+      // If click is on a child button (like add-to-cart button or trash icon), don't toggle details
+      if (e.target.closest('.btn-add-cart') || e.target.closest('.btn-close-cart')) return;
+      playPop();
+      media.classList.toggle('details-open');
+    });
+  });
+}
+
+
 // --- Initialize Everything on Page Load ---
 window.addEventListener('DOMContentLoaded', () => {
   // 1. Initial cart render (empty)
@@ -399,4 +453,6 @@ window.addEventListener('DOMContentLoaded', () => {
   initNavScroll();
   initContactForm();
   initThemeToggle();
+  initMobileNav();
+  initMobileCardDetails();
 });

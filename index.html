@@ -39,6 +39,9 @@
         <span>CART</span>
         <div class="cart-badge" id="cart-count">0</div>
       </div>
+      <button class="menu-hamburger" id="menu-hamburger-btn" aria-label="Open Menu">
+        <i class="fa-solid fa-bars"></i>
+      </button>
     </div>
   </header>
 
@@ -534,11 +537,30 @@
     <div class="cart-footer">
       <div class="cart-total-row">
         <span>TOTAL:</span>
-        <span class="cart-total-price" id="cart-total-price">$0.00</span>
+        <span class="cart-total-price" id="cart-total-price">₹0.00</span>
       </div>
       <button class="btn-brutal red btn-checkout" id="checkout-btn">
         CHECKOUT NOW <i class="fa-solid fa-credit-card"></i>
       </button>
+    </div>
+  </div>
+
+  <!-- Mobile Navigation Drawer -->
+  <div class="mobile-nav-overlay" id="mobile-nav-overlay"></div>
+  <div class="mobile-nav-drawer" id="mobile-nav-drawer">
+    <div class="mobile-nav-header">
+      <div class="logo" style="margin-bottom: 0;">
+        <i class="fa-solid fa-hamburger"></i>
+        <span>BURGER</span>
+      </div>
+      <button class="btn-close-nav" id="close-nav-btn"><i class="fa-solid fa-xmark"></i></button>
+    </div>
+    <div class="mobile-nav-links">
+      <a href="#" class="mobile-nav-link" data-target="hero">HOME</a>
+      <a href="#travels-section" class="mobile-nav-link" data-target="travels-section">TRAVELS</a>
+      <a href="#menu-section" class="mobile-nav-link" data-target="menu-section">BURGERS</a>
+      <a href="#spices-section" class="mobile-nav-link" data-target="spices-section">SPICES</a>
+      <a href="#contact-section" class="mobile-nav-link" data-target="contact-section">CONTACT</a>
     </div>
   </div>
 
