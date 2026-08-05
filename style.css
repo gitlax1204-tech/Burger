@@ -24,17 +24,6 @@
   --transition-bounce: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
   --transition-smooth: all 0.2s ease-in-out;
 }
-
-[data-theme="dark"] {
-  --color-cream: #121214;
-  --color-white: #1E1E24;
-  --color-dark: #FFFDF6;
-  --color-yellow: #FFD32A;
-  --color-gold: #FFA801;
-  --color-red: #FF4D4D;
-  --color-red-dark: #FF3838;
-}
-
 /* Reset & Base Styles */
 * {
   box-sizing: border-box;
@@ -204,32 +193,6 @@ nav {
   gap: 15px;
 }
 
-.theme-toggle {
-  background-color: var(--color-white);
-  border: var(--border-medium);
-  border-radius: 12px;
-  width: 46px;
-  height: 46px;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  font-size: 1.2rem;
-  cursor: pointer;
-  box-shadow: 4px 4px 0px var(--color-dark);
-  transition: var(--transition-bounce);
-  color: var(--color-dark);
-}
-
-.theme-toggle:hover {
-  transform: translate(-2px, -2px);
-  box-shadow: 6px 6px 0px var(--color-dark);
-  background-color: var(--color-yellow);
-}
-
-.theme-toggle:active {
-  transform: translate(0, 0);
-  box-shadow: 2px 2px 0px var(--color-dark);
-}
 
 .cart-trigger {
   background-color: var(--color-white);

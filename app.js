@@ -348,38 +348,6 @@ function initContactForm() {
 }
 
 
-// --- Theme Toggle Logic (Light / Dark Mode) ---
-function initThemeToggle() {
-  const toggleBtn = document.getElementById('theme-toggle-btn');
-  if (!toggleBtn) return;
-  
-  const icon = toggleBtn.querySelector('i');
-  
-  // Check local storage for theme preference
-  const currentTheme = localStorage.getItem('theme') || 'light';
-  if (currentTheme === 'dark') {
-    document.documentElement.setAttribute('data-theme', 'dark');
-    icon.className = 'fa-solid fa-sun';
-  } else {
-    document.documentElement.setAttribute('data-theme', 'light');
-    icon.className = 'fa-solid fa-moon';
-  }
-  
-  toggleBtn.addEventListener('click', () => {
-    playPop();
-    const activeTheme = document.documentElement.getAttribute('data-theme');
-    
-    if (activeTheme === 'dark') {
-      document.documentElement.setAttribute('data-theme', 'light');
-      icon.className = 'fa-solid fa-moon';
-      localStorage.setItem('theme', 'light');
-    } else {
-      document.documentElement.setAttribute('data-theme', 'dark');
-      icon.className = 'fa-solid fa-sun';
-      localStorage.setItem('theme', 'dark');
-    }
-  });
-}
 
 
 // --- Mobile Nav Drawer Control ---
@@ -452,7 +420,6 @@ window.addEventListener('DOMContentLoaded', () => {
   initPlaneScroll();
   initNavScroll();
   initContactForm();
-  initThemeToggle();
   initMobileNav();
   initMobileCardDetails();
 });
