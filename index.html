@@ -1,0 +1,548 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Burger - Maximalist Burger & Flavor Playground</title>
+  
+  <!-- FontAwesome Icons for Beautiful UI -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  
+  <!-- Custom Styling -->
+  <link rel="stylesheet" href="style.css">
+  
+
+</head>
+<body>
+
+  <!-- Top Sticky Header -->
+  <header>
+    <a href="#" class="logo" id="header-logo">
+      <i class="fa-solid fa-hamburger"></i>
+      <span>BURGER</span>
+    </a>
+    
+    <nav>
+      <a href="#" class="nav-link" data-target="hero">HOME</a>
+      <a href="#travels-section" class="nav-link" data-target="travels-section">TRAVELS</a>
+      <a href="#menu-section" class="nav-link" data-target="menu-section">BURGERS</a>
+      <a href="#spices-section" class="nav-link" data-target="spices-section">SPICES</a>
+      <a href="#contact-section" class="nav-link" data-target="contact-section">CONTACT</a>
+    </nav>
+    
+    <div class="header-actions">
+      <button class="theme-toggle" id="theme-toggle-btn" aria-label="Toggle Theme">
+        <i class="fa-solid fa-moon"></i>
+      </button>
+      <div class="cart-trigger" id="cart-btn">
+        <i class="fa-solid fa-shopping-cart"></i>
+        <span>CART</span>
+        <div class="cart-badge" id="cart-count">0</div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero" id="hero">
+    <div class="hero-content">
+      <div class="hero-stickers">
+        <span class="sticker red">100% GOURMET</span>
+        <span class="sticker gold">SPLATTERED IN SAUCE</span>
+        <span class="sticker yellow">CRAV-WORTHY</span>
+      </div>
+      <h1 class="hero-title">
+        EVERY BITE IS A<br><span>ROYAL CRAVING</span>
+      </h1>
+      <p class="hero-desc">
+        Hand-crafted patties, melted gold cheese, and cartoonish secret sauces packed between fresh brioche buns. Made fresh, served messy!
+      </p>
+      <div class="hero-cta">
+        <button class="btn-brutal red" id="hero-order-btn">
+          ORDER NOW <i class="fa-solid fa-arrow-right"></i>
+        </button>
+        <button class="btn-brutal" id="hero-explore-btn">
+          EXPLORE SPICES <i class="fa-solid fa-fire"></i>
+        </button>
+      </div>
+    </div>
+    
+    <div class="hero-media">
+      <div class="mascot-container">
+        <div class="mascot-shadow"></div>
+        <img src="assets/burger_mascot.jpg" alt="Burger Mascot" class="mascot-img" id="mascot-burger">
+      </div>
+    </div>
+  </section>
+
+  <!-- Crav Travels Section -->
+  <section class="travels-section" id="travels-section">
+    <!-- Plane travel path SVG overlay -->
+    <svg class="travels-path-svg" id="travels-path-svg">
+      <path d="" fill="none" stroke="#1E1E24" stroke-width="4" stroke-dasharray="10, 10" id="plane-path-line"/>
+    </svg>
+    
+    <!-- Animating plane -->
+    <img src="assets/cartoon_plane.jpg" alt="Cartoon Plane" class="travels-plane" id="travels-plane">
+
+    <div class="travels-header">
+      <h2 class="travels-title">CRAV TRAVELS WITH YOU</h2>
+      <p class="sticker yellow" style="margin-top: 15px;">WE SPAN THE GLOBE FOR FLAVOR</p>
+    </div>
+
+    <div class="city-cards">
+      <!-- City Card 1 -->
+      <div class="city-card" id="card-mumbai">
+        <div class="city-img-wrapper">
+          <img src="assets/travel_mumbai.jpg" alt="Mumbai" class="city-img">
+          <span class="city-badge">MASALA TWIST</span>
+        </div>
+        <div class="city-info">
+          <h3 class="city-name">Mumbai Masala</h3>
+          <p class="city-desc">Spicy potato smash, pickled green chilies, cilantro mint glaze, and a crunchy sev crowning.</p>
+        </div>
+      </div>
+      
+      <!-- City Card 2 -->
+      <div class="city-card" id="card-delhi">
+        <div class="city-img-wrapper">
+          <img src="assets/travel_delhi.jpg" alt="Delhi" class="city-img">
+          <span class="city-badge">TANDOORI HEAT</span>
+        </div>
+        <div class="city-info">
+          <h3 class="city-name">Delhi Makhani</h3>
+          <p class="city-desc">Tandoori-grilled paneer blocks slathered in a buttery, rich, sweet tomato makhani cream sauce.</p>
+        </div>
+      </div>
+
+      <!-- City Card 3 -->
+      <div class="city-card" id="card-bengaluru">
+        <div class="city-img-wrapper">
+          <img src="assets/travel_bengaluru.jpg" alt="Bengaluru" class="city-img">
+          <span class="city-badge">CURRY LEAF</span>
+        </div>
+        <div class="city-info">
+          <h3 class="city-name">Bengaluru Green</h3>
+          <p class="city-desc">Topped with spicy green chili paste, roasted coconut shavings, and crackled crispy curry leaves.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Wavy divider transition -->
+  <svg class="wavy-transition" viewBox="0 0 1440 120" preserveAspectRatio="none">
+    <path d="M0,32L120,42.7C240,53,480,75,720,74.7C960,75,1200,53,1320,42.7L1440,32L1440,120L1320,120C1200,120,960,120,720,120C480,120,240,120,120,120L0,120Z"></path>
+  </svg>
+
+  <!-- Farm to Bite Section -->
+  <section class="farm-section" id="farm-section">
+    <div class="farm-media">
+      <div class="deconstructed-container">
+        <img src="assets/deconstructed_burger.jpg" alt="Deconstructed Burger" class="deconstructed-img" id="deconstructed-burger-img">
+        <div class="deconstructed-badge">
+          <span>100%<br>FRESH<br>FARM</span>
+        </div>
+      </div>
+    </div>
+    
+    <div class="farm-content">
+      <h2 class="farm-title">FROM FARM TO BITE</h2>
+      <div class="farm-steps">
+        <!-- Step 1 -->
+        <div class="farm-step">
+          <div class="step-num">1</div>
+          <div class="step-text">
+            <h3>Sourced with Integrity</h3>
+            <p>100% grass-fed local beef, hand-selected tomatoes, and crisp green lettuce from sustainable community farms.</p>
+          </div>
+        </div>
+        <!-- Step 2 -->
+        <div class="farm-step">
+          <div class="step-num">2</div>
+          <div class="step-text">
+            <h3>Perfect Griddled Sizzle</h3>
+            <p>Sizzled on high-temp cast-iron griddles to build a thick, crispy outer crust while locking in the juicy tender center.</p>
+          </div>
+        </div>
+        <!-- Step 3 -->
+        <div class="farm-step">
+          <div class="step-num">3</div>
+          <div class="step-text">
+            <h3>Messy Sauce Splatter</h3>
+            <p>Smothered with our original signature house glaze, cartoon pickles, and premium melted cheddar layers.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Burger Menu Grid Section -->
+  <section class="menu-section" id="menu-section">
+    <div class="menu-header">
+      <h2 class="menu-title">THE CRAV GRID</h2>
+      <p class="menu-subtitle">Pick your poison. Hover over any burger to reveal its quick details overlay!</p>
+    </div>
+    
+    <div class="menu-grid" id="burger-menu-grid">
+      <!-- Burger Card 1 -->
+      <div class="menu-card" data-id="burger-double-gold">
+        <div class="menu-card-media">
+          <!-- Drawing high quality burger SVG dynamically for sharp loading -->
+          <svg viewBox="0 0 100 100" width="120" height="120">
+            <path d="M20,45 C20,25 80,25 80,45 Z" fill="#E28743" stroke="var(--color-dark)" stroke-width="3"/>
+            <path d="M15,45 L85,45 L85,50 L15,50 Z" fill="#FED330" stroke="var(--color-dark)" stroke-width="3"/>
+            <path d="M18,50 Q50,55 82,50 L82,58 Q50,63 18,58 Z" fill="#D92B27" stroke="var(--color-dark)" stroke-width="3"/>
+            <path d="M15,58 L85,58 L85,63 L15,63 Z" fill="#FED330" stroke="var(--color-dark)" stroke-width="3"/>
+            <path d="M18,63 Q50,68 82,63 L80,72 Q50,78 20,72 Z" fill="#8B4513" stroke="var(--color-dark)" stroke-width="3"/>
+            <path d="M20,72 C20,78 80,78 80,72 Z" fill="#E28743" stroke="var(--color-dark)" stroke-width="3"/>
+            <!-- Sesame seeds -->
+            <ellipse cx="35" cy="32" rx="1.5" ry="0.8" fill="#FFF" transform="rotate(-15 35 32)"/>
+            <ellipse cx="50" cy="30" rx="1.5" ry="0.8" fill="#FFF" transform="rotate(10 50 30)"/>
+            <ellipse cx="65" cy="33" rx="1.5" ry="0.8" fill="#FFF" transform="rotate(-5 65 33)"/>
+          </svg>
+          
+          <!-- Hover Overlay -->
+          <div class="quick-details">
+            <h4 class="details-title">Maharaja Details</h4>
+            <ul class="details-list">
+              <li><span>Bun:</span> <span>Toasted Sesame</span></li>
+              <li><span>Patty:</span> <span>Double Veggie Tikka</span></li>
+              <li><span>Spiciness:</span> <span>Low</span></li>
+              <li><span>Calories:</span> <span>820 kcal</span></li>
+              <li><span>Protein:</span> <span>28g</span></li>
+            </ul>
+          </div>
+        </div>
+        
+        <div class="menu-card-content">
+          <div class="menu-card-tags">
+            <span class="sticker red" style="font-size: 0.75rem; padding: 4px 10px;">BESTSELLER</span>
+            <span class="sticker yellow" style="font-size: 0.75rem; padding: 4px 10px;">DOUBLE</span>
+          </div>
+          <h3 class="menu-card-title">Double Gold Maharaja</h3>
+          <p class="menu-card-desc">Double premium spiced vegetable patties, triple melted cheddar, sweet chili glaze, tandoori relish.</p>
+          <div class="menu-card-footer">
+            <div class="menu-card-price">₹329</div>
+            <button class="btn-add-cart" data-name="Double Gold Maharaja" data-price="329" data-img="double-gold"><i class="fa-solid fa-plus"></i></button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Burger Card 2 -->
+      <div class="menu-card" data-id="burger-cartoon-bacon">
+        <div class="menu-card-media" style="background-color: var(--color-gold);">
+          <svg viewBox="0 0 100 100" width="120" height="120">
+            <path d="M20,45 C20,25 80,25 80,45 Z" fill="#E28743" stroke="var(--color-dark)" stroke-width="3"/>
+            <!-- Bacon strips -->
+            <path d="M12,44 Q30,40 50,44 Q70,48 88,44 L88,48 Q70,52 50,48 Q30,44 12,48 Z" fill="#A81B18" stroke="var(--color-dark)" stroke-width="2"/>
+            <path d="M15,48 L85,48 L85,53 L15,53 Z" fill="#FED330" stroke="var(--color-dark)" stroke-width="3"/>
+            <path d="M18,53 Q50,58 82,53 L80,63 Q50,69 20,63 Z" fill="#8B4513" stroke="var(--color-dark)" stroke-width="3"/>
+            <path d="M20,63 C20,70 80,70 80,63 Z" fill="#E28743" stroke="var(--color-dark)" stroke-width="3"/>
+            <!-- Sesame seeds -->
+            <ellipse cx="40" cy="30" rx="1.5" ry="0.8" fill="#FFF"/>
+            <ellipse cx="60" cy="31" rx="1.5" ry="0.8" fill="#FFF"/>
+          </svg>
+          
+          <div class="quick-details">
+            <h4 class="details-title">Paneer Tikka Details</h4>
+            <ul class="details-list">
+              <li><span>Bun:</span> <span>Toasted Brioche</span></li>
+              <li><span>Patty:</span> <span>Grilled Paneer</span></li>
+              <li><span>Spiciness:</span> <span>Medium</span></li>
+              <li><span>Calories:</span> <span>760 kcal</span></li>
+              <li><span>Protein:</span> <span>32g</span></li>
+            </ul>
+          </div>
+        </div>
+        
+        <div class="menu-card-content">
+          <div class="menu-card-tags">
+            <span class="sticker gold" style="font-size: 0.75rem; padding: 4px 10px;">TANDOORI</span>
+            <span class="sticker yellow" style="font-size: 0.75rem; padding: 4px 10px;">FARM FRESH</span>
+          </div>
+          <h3 class="menu-card-title">Tandoori Paneer Tikka</h3>
+          <p class="menu-card-desc">Charcoal grilled cottage cheese block, butter makhani spread, capsicum rings, mint yogurt dressing.</p>
+          <div class="menu-card-footer">
+            <div class="menu-card-price">₹249</div>
+            <button class="btn-add-cart" data-name="Tandoori Paneer Tikka" data-price="249" data-img="cartoon-bacon"><i class="fa-solid fa-plus"></i></button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Burger Card 3 -->
+      <div class="menu-card" data-id="burger-veggie-supreme">
+        <div class="menu-card-media" style="background-color: #2ECC71;">
+          <svg viewBox="0 0 100 100" width="120" height="120">
+            <path d="M20,45 C20,25 80,25 80,45 Z" fill="#E28743" stroke="var(--color-dark)" stroke-width="3"/>
+            <!-- Lettuce (wavy) -->
+            <path d="M12,45 C15,48 20,42 25,46 C30,50 35,44 40,48 C45,52 50,46 55,50 C60,54 65,48 70,52 C75,56 80,50 88,45 L85,49 L15,49 Z" fill="#26AE60" stroke="var(--color-dark)" stroke-width="2"/>
+            <path d="M15,49 L85,49 L85,54 L15,54 Z" fill="#E67E22" stroke="var(--color-dark)" stroke-width="2"/>
+            <path d="M18,54 Q50,59 82,54 L80,63 Q50,69 20,63 Z" fill="#16A085" stroke="var(--color-dark)" stroke-width="3"/>
+            <path d="M20,63 C20,70 80,70 80,63 Z" fill="#E28743" stroke="var(--color-dark)" stroke-width="3"/>
+            <!-- Sesame seeds -->
+            <ellipse cx="45" cy="30" rx="1.5" ry="0.8" fill="#FFF"/>
+          </svg>
+          
+          <div class="quick-details">
+            <h4 class="details-title">Masala Potato Details</h4>
+            <ul class="details-list">
+              <li><span>Bun:</span> <span>Classic Bun</span></li>
+              <li><span>Patty:</span> <span>Spicy Aloo Tikki</span></li>
+              <li><span>Spiciness:</span> <span>Medium</span></li>
+              <li><span>Calories:</span> <span>640 kcal</span></li>
+              <li><span>Protein:</span> <span>18g</span></li>
+            </ul>
+          </div>
+        </div>
+        
+        <div class="menu-card-content">
+          <div class="menu-card-tags">
+            <span class="sticker yellow" style="font-size: 0.75rem; padding: 4px 10px; background-color: #2ECC71; color: white;">DESI CRISP</span>
+            <span class="sticker gold" style="font-size: 0.75rem; padding: 4px 10px;">VEG CHUTNEY</span>
+          </div>
+          <h3 class="menu-card-title">Masala Potato Crunch</h3>
+          <p class="menu-card-desc">Crispy fried masala potato patty, sweet tamarind drizzle, fresh onions, double cheese slice.</p>
+          <div class="menu-card-footer">
+            <div class="menu-card-price">₹189</div>
+            <button class="btn-add-cart" data-name="Masala Potato Crunch" data-price="189" data-img="veggie-supreme"><i class="fa-solid fa-plus"></i></button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Burger Card 4 -->
+      <div class="menu-card" data-id="burger-wasabi-crunch">
+        <div class="menu-card-media" style="background-color: var(--color-red);">
+          <svg viewBox="0 0 100 100" width="120" height="120">
+            <path d="M20,45 C20,25 80,25 80,45 Z" fill="#E28743" stroke="var(--color-dark)" stroke-width="3"/>
+            <!-- Green wasabi spill -->
+            <path d="M14,44 Q35,55 50,44 Q65,35 86,44 L84,49 L16,49 Z" fill="#58D68D" stroke="var(--color-dark)" stroke-width="2"/>
+            <path d="M15,49 L85,49 L85,55 L15,55 Z" fill="#FED330" stroke="var(--color-dark)" stroke-width="2"/>
+            <path d="M18,55 Q50,62 82,55 L80,65 Q50,71 20,65 Z" fill="#D35400" stroke="var(--color-dark)" stroke-width="3"/>
+            <path d="M20,65 C20,72 80,72 80,65 Z" fill="#E28743" stroke="var(--color-dark)" stroke-width="3"/>
+            <!-- Sesame seeds -->
+            <ellipse cx="38" cy="28" rx="1.5" ry="0.8" fill="#FFF"/>
+            <ellipse cx="58" cy="29" rx="1.5" ry="0.8" fill="#FFF"/>
+          </svg>
+          
+          <div class="quick-details">
+            <h4 class="details-title">Bhut Jolokia Details</h4>
+            <ul class="details-list">
+              <li><span>Bun:</span> <span>Charcoal Bun</span></li>
+              <li><span>Patty:</span> <span>Crispy Fried Chicken</span></li>
+              <li><span>Spiciness:</span> <span>Extreme 🔥🔥🔥</span></li>
+              <li><span>Calories:</span> <span>910 kcal</span></li>
+              <li><span>Protein:</span> <span>38g</span></li>
+            </ul>
+          </div>
+        </div>
+        
+        <div class="menu-card-content">
+          <div class="menu-card-tags">
+            <span class="sticker red" style="font-size: 0.75rem; padding: 4px 10px;">FIRE HOT</span>
+            <span class="sticker gold" style="font-size: 0.75rem; padding: 4px 10px;">CRUNCHY</span>
+          </div>
+          <h3 class="menu-card-title">Spicy Bhut Jolokia Fire</h3>
+          <p class="menu-card-desc">Fiery crispy chicken breast slathered in Assam's original ghost pepper mayo glaze, pickled onions.</p>
+          <div class="menu-card-footer">
+            <div class="menu-card-price">₹299</div>
+            <button class="btn-add-cart" data-name="Spicy Bhut Jolokia Fire" data-price="299" data-img="wasabi-crunch"><i class="fa-solid fa-plus"></i></button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Spices Node Section -->
+  <section class="spices-section" id="spices-section">
+    <div class="spices-header">
+      <h2 class="spices-title">OUR HOUSE SPICES</h2>
+      <p class="sticker red" style="margin-top: 15px;">DASHED FLAVOR TRAILS</p>
+    </div>
+    
+    <div class="spices-container">
+      <!-- Spice 1 -->
+      <div class="spice-node" id="spice-wasabi">
+        <div class="spice-icon">🌶️</div>
+        <h3 class="spice-name">Kashmiri Lal Mirch</h3>
+        <p class="spice-desc">Vibrant red pepper that brings a rich crimson color and mild, smoky heat to our rubs.</p>
+      </div>
+      
+      <!-- Spice 2 -->
+      <div class="spice-node" id="spice-chipotle">
+        <div class="spice-icon">🔥</div>
+        <h3 class="spice-name">Delhi Garam Masala</h3>
+        <p class="spice-desc">A warm, fragrant roast of cardamom, cloves, cinnamon, coriander, and black pepper.</p>
+      </div>
+
+      <!-- Spice 3 -->
+      <div class="spice-node" id="spice-turmeric">
+        <div class="spice-icon">💛</div>
+        <h3 class="spice-name">Haldi Golden Dust</h3>
+        <p class="spice-desc">Therapeutic, earthy organic turmeric powder that infuses deep golden hues and health benefits.</p>
+      </div>
+
+      <!-- Spice 4 -->
+      <div class="spice-node" id="spice-ghost">
+        <div class="spice-icon">💀</div>
+        <h3 class="spice-name">Bhut Jolokia Tears</h3>
+        <p class="spice-desc">Direct from Assam! Legendary ghost pepper with 1,000,000 Scovilles of pure fiery heat.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact Section -->
+  <section class="contact-section" id="contact-section">
+    <div class="contact-container">
+      <div class="contact-info-col">
+        <h2 class="contact-title">GET IN TOUCH</h2>
+        <p class="sticker red" style="margin-bottom: 20px;">CONTACT CUSTOMER SERVICE</p>
+        
+        <div class="funny-methods">
+          <div class="method-card">
+            <div class="method-icon">📞</div>
+            <div class="method-details">
+              <h4>Phone Support</h4>
+              <p>Call us at <strong>+91 1800-123-CRAV</strong> (Toll Free). Available daily 10 AM - 11 PM.</p>
+            </div>
+          </div>
+          
+          <div class="method-card">
+            <div class="method-icon">✉️</div>
+            <div class="method-details">
+              <h4>Email Inquiry</h4>
+              <p>Drop us a line at <strong>contact@cravburgers.in</strong> for general inquiries, feedback, or support.</p>
+            </div>
+          </div>
+
+          <div class="method-card">
+            <div class="method-icon">📍</div>
+            <div class="method-details">
+              <h4>Headquarters</h4>
+              <p>12, Spice Lane, Indiranagar, Bengaluru, Karnataka - 560038.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      
+      <div class="contact-form-col">
+        <h3 class="form-header-title">SEND US A MESSAGE</h3>
+        <form class="funny-form" id="funny-contact-form">
+          <div class="form-group">
+            <label for="contact-name">FULL NAME</label>
+            <input type="text" id="contact-name" placeholder="Enter your full name" required>
+          </div>
+          
+          <div class="form-group">
+            <label for="contact-email">EMAIL ADDRESS</label>
+            <input type="email" id="contact-email" placeholder="name@domain.com" required>
+          </div>
+
+          <div class="form-group">
+            <label for="contact-reason">INQUIRY TYPE</label>
+            <select id="contact-reason" required>
+              <option value="" disabled selected>Select an option...</option>
+              <option value="general">General Inquiry</option>
+              <option value="franchise">Franchise Queries</option>
+              <option value="order">Order Issues & Feedback</option>
+              <option value="careers">Careers & Internships</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="contact-message">YOUR MESSAGE</label>
+            <textarea id="contact-message" rows="4" placeholder="How can we help you today?" required></textarea>
+          </div>
+
+          <button type="submit" class="btn-brutal red" style="width: 100%; justify-content: center;">
+            SEND MESSAGE
+          </button>
+        </form>
+        
+        <!-- Success Message (Hidden by default) -->
+        <div class="form-success-overlay" id="form-success-overlay">
+          <div class="success-pop">
+            <div class="success-emoji">✅</div>
+            <h3>Message Sent!</h3>
+            <p>Thank you for reaching out to CRAV. Your query has been successfully received, and our support team will get back to you within 24 hours.</p>
+            <button type="button" class="btn-brutal yellow" id="close-success-btn">CLOSE</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- Footer Section -->
+  <footer>
+    <div class="footer-top">
+      <div class="footer-brand">
+        <div class="footer-logo">
+          <i class="fa-solid fa-hamburger"></i> BURGER
+        </div>
+        <p class="footer-tagline">Serving the wildest, most flavorful, and cartoon-inspired stackable food creations on the planet.</p>
+      </div>
+      
+      <div class="footer-nav">
+        <div class="footer-nav-col">
+          <h4>Explore</h4>
+          <ul>
+            <li><a href="#" data-target="hero">HOME</a></li>
+            <li><a href="#menu-section" data-target="menu-section">BURGERS</a></li>
+            <li><a href="#spices-section" data-target="spices-section">SPICES</a></li>
+            <li><a href="#contact-section" data-target="contact-section">CONTACT</a></li>
+          </ul>
+        </div>
+        
+        <div class="footer-nav-col">
+          <h4>Socialize</h4>
+          <div class="footer-socials">
+            <a href="#" class="social-icon"><i class="fa-brands fa-instagram"></i></a>
+            <a href="#" class="social-icon"><i class="fa-brands fa-tiktok"></i></a>
+            <a href="#" class="social-icon"><i class="fa-brands fa-youtube"></i></a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+
+    <div class="footer-bottom">
+      <p>&copy; 2026 BURGER BRAND. All rights reserved. Designed for pure cravability.</p>
+      <p>Made with 🍔 & 🌶️ by Antigravity</p>
+    </div>
+  </footer>
+
+  <!-- Slide-out Cart Drawer -->
+  <div class="cart-drawer-overlay" id="cart-overlay"></div>
+  <div class="cart-drawer" id="cart-drawer">
+    <div class="cart-header">
+      <h3 class="cart-title">
+        <i class="fa-solid fa-shopping-basket"></i> YOUR BASKET
+      </h3>
+      <button class="btn-close-cart" id="cart-close-btn">&times;</button>
+    </div>
+    
+    <div class="cart-items" id="cart-items-container">
+      <!-- Empty state -->
+      <div class="cart-empty" id="cart-empty-state">
+        <i class="fa-solid fa-shopping-bag cart-empty-icon"></i>
+        <p style="font-family: var(--font-heading); font-size: 1.2rem; font-weight: 700;">YOUR BASKET IS EMPTY!</p>
+        <p style="font-size: 0.9rem; font-weight: 600;">Add some double-gold burgers and start the party!</p>
+      </div>
+      
+      <!-- Cart items injected here dynamically -->
+    </div>
+    
+    <div class="cart-footer">
+      <div class="cart-total-row">
+        <span>TOTAL:</span>
+        <span class="cart-total-price" id="cart-total-price">$0.00</span>
+      </div>
+      <button class="btn-brutal red btn-checkout" id="checkout-btn">
+        CHECKOUT NOW <i class="fa-solid fa-credit-card"></i>
+      </button>
+    </div>
+  </div>
+
+  <!-- Interactive JavaScript -->
+  <script src="app.js"></script>
+</body>
+</html>
